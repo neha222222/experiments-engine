@@ -92,7 +92,7 @@ async def validate_experiment_and_draw(
                 f"experiment with id {experiment_id}"
             ),
         )
-    if draw.reward:
+    if draw.reward is not None:
         raise HTTPException(
             status_code=400,
             detail=f"Draw with id {draw_id} has already been updated with a reward.",
